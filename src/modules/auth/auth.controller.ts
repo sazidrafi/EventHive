@@ -1,16 +1,25 @@
-
 import type { Request, Response } from "express";
-import { sendResponse } from "../../utils/sendResponse";
 import { authService } from "./auth.service";
 
 const signup = async (req: Request, res: Response) => {
-  const user = await authService.signup(req.body);
-  sendResponse(res, 201, "User registered successfully", user);
+  try {
+    const result = await authService.signup(req.body);
+    res.status(201).json({
+      success: true,
+      message: "User registered successfully",
+      data: result,
+    });
+  } catch (error: any) {
+    const statusCode = error.statusCode || 500;
+    res.status(statusCode).json({
+      success: false,
+      message: error.statusCode ? error.message : "Internal Server Error",
+    });
+  }
 };
 
 const login = async (req: Request, res: Response) => {
-  const result = await authService.login(req.body);
-  sendResponse(res, 200, "Login successful", result);
+  authService.login(req.body);
 };
 
 export const authController = {
