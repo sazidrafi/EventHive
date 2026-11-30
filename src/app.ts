@@ -13,6 +13,8 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/auth", authRoute);
 
+app.use("/api/v1/events", authRoute);
+
 app.get("/", (req: Request, res: Response) => {
   res.status(200).json({
     success: true,

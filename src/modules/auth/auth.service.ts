@@ -1,5 +1,3 @@
-
-import { pool } from "../../config/db";
 import config from "../../config/env";
 
 import { AppError } from "../../utils/AppError";
@@ -13,20 +11,15 @@ const signup = async (payload: any) => {
   if (existing) {
     throw new AppError("email already registered", 409);
   }
-  const salt = 10;
-  const hashedPassword = await bcrypt.hash(password, salt);
+  const saltRounds = 10;
+  const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-  return authRepository.createUser(
-    name,
-    email,
-    hashedPassword,
-    role
-  );
+  return authRepository.createUser(name, email, hashedPassword, role);
 };
 
 const login = async (payload: any) => {
   const { email, password } = payload;
-  const user = await authRepository.findUserByEmail(payload.email);
+  const user = await authRepository.findUserByEmail(email);
   if (!user) {
     throw new AppError("invalid email or password", 401);
   }
@@ -36,9 +29,16 @@ const login = async (payload: any) => {
     throw new AppError("invalid email or password", 401);
   }
 
-  const token = jwt.sign({ id: user.id, role: user.role }, config.jwt_secret, {
-    expiresIn: config.jwt_expires_in as NonNullable<SignOptions["expiresIn"]>,
-  });
+  const jwtPayload = {
+    id: user.id,
+    role: user.role,
+  };
+
+  const signOptions: SignOptions = {
+    expiresIn: (config.jwt_expires_in as SignOptions["expiresIn"]) || "5d",
+  };
+
+  const token = jwt.sign(jwtPayload, config.jwt_secret, signOptions);
 
   return {
     token,
