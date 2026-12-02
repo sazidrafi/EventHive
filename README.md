@@ -12,8 +12,8 @@ EventHive is a backend API for an event and ticket booking system. There are two
 
 ## Links
 
-- Live URL: `<add live deployment link here>`
-- Interview video: `https://drive.google.com/drive/folders/1SnPNkCLBi7AdGsQ-_cDyRtSbX8k5rC1r?usp=sharing`
+- Live URL: https://event-hive-peach-tau.vercel.app
+- Interview video: https://drive.google.com/drive/folders/1SnPNkCLBi7AdGsQ-_cDyRtSbX8k5rC1r?usp=sharing
 
 ## Project Structure
 
@@ -37,18 +37,15 @@ You need Node.js 22 or 24 and a PostgreSQL database (a local one or a hosted one
 1. Clone the repository and install the packages.
 
 ```bash
-git clone <https://github.com/sazidrafi/EventHive>
+git clone https://github.com/sazidrafi/EventHive
 cd EventHive
 npm install
 ```
 
 2. Create a `.env` file in the root folder.
 
-3. Create the tables by running `schema.sql` on your database. You can paste it into your database's SQL editor, or run this command:
+3. Create the tables by running `schema.sql` on your database. You can paste it into your database's SQL editor.
 
-```bash
-psql "<your-database-url>" -f schema.sql
-```
 
 4. Start the server.
 
@@ -61,7 +58,7 @@ npm run dev
 ```
 DATABASE_URL=your_postgresql_connection_string
 JWT_SECRET=your_secret_key
-JWT_EXPIRES_IN=7d
+JWT_EXPIRES_IN=5d
 PORT=5000
 ```
 
@@ -69,7 +66,7 @@ PORT=5000
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `JWT_SECRET` | Secret key used to sign tokens |
-| `JWT_EXPIRES_IN` | How long a token stays valid, for example `7d` or `12h` |
+| `JWT_EXPIRES_IN` | How long a token stays valid, for example `5d` or `12h` |
 | `PORT` | Port the server runs on |
 
 ## Database
