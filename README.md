@@ -13,7 +13,7 @@ EventHive is a backend API for an event and ticket booking system. There are two
 ## Links
 
 - Live URL: `<add live deployment link here>`
-- Interview video: `<add video link here>`
+- Interview video: `https://drive.google.com/drive/folders/1SnPNkCLBi7AdGsQ-_cDyRtSbX8k5rC1r?usp=sharing`
 
 ## Project Structure
 
@@ -37,7 +37,7 @@ You need Node.js 22 or 24 and a PostgreSQL database (a local one or a hosted one
 1. Clone the repository and install the packages.
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/sazidrafi/EventHive>
 cd EventHive
 npm install
 ```
